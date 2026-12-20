@@ -1,16 +1,214 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatStrip from '../components/StatStrip.astro';
+import { profile, siteConfig } from '../data/profile';
+
+const featuredWork = [
+  {
+    slug: 'career-will',
+    name: siteConfig.showClientNames ? 'Career Will App' : 'Leading Exam Prep App',
+    platform: 'Android',
+    scale: '10M+ downloads',
+    problem: 'Balancing high-frequency feature requests with release stability for 10M+ exam-prep learners.',
+    role: 'Feature prioritisation, UAT, release coordination',
+  },
+  {
+    slug: 'sourav-joshi-vlogs',
+    name: siteConfig.showClientNames ? 'Sourav Joshi Vlogs' : 'Leading Creator App',
+    platform: 'Android',
+    scale: '1M+ downloads',
+    problem: 'Translating creator and audience needs into reliable mobile feature rollouts at 1M+ scale.',
+    role: 'Owned requirements, feature rollout with developers, release tracking',
+  },
+  {
+    slug: 'jobroute',
+    name: 'JobRoute',
+    platform: 'Founder Project',
+    scale: 'Web',
+    problem: 'Helping Indian students navigate career paths with structured, AI-assisted guidance.',
+    role: 'Product vision, roadmap, MVP prioritisation, build & launch',
+  },
+];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rohan Mishra — Product Manager</title>
-  </head>
-  <body>
-    <main class="p-8">
-      <h1 class="text-3xl font-bold">Rohan Mishra</h1>
-    </main>
-  </body>
-</html>
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+    <div>
+      <p class="text-sm font-medium uppercase tracking-wider text-accent">
+        {profile.headline}
+      </p>
+      <h1 class="mt-3 font-display text-4xl leading-[1.1] tracking-tight text-ink dark:text-ink-dark sm:text-5xl lg:text-6xl">
+        {profile.hero.title}
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted dark:text-muted-dark sm:text-lg">
+        {profile.hero.intro}
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a
+          href={profile.resumePath}
+          download
+          class="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Download resume
+        </a>
+        <a
+          href="/connect"
+          class="inline-flex items-center justify-center rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-border-dark dark:bg-card-dark dark:text-ink-dark dark:hover:border-accent dark:hover:text-accent"
+        >
+          Let's connect
+        </a>
+      </div>
+
+      <ul class="mt-7 flex flex-wrap gap-2" aria-label="Core skills">
+        {
+          profile.hero.skillChips.map((chip) => (
+            <li class="rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted dark:border-border-dark dark:bg-card-dark dark:text-muted-dark">
+              {chip}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Photo slot with graceful fallback -->
+    <div class="mx-auto w-44 shrink-0 sm:w-52 md:mx-0">
+      <div class="relative aspect-square overflow-hidden rounded-2xl border border-border bg-card dark:border-border-dark dark:bg-card-dark">
+        <img
+          src={profile.photoPath}
+          alt={`${profile.name}, Product Manager`}
+          width="208"
+          height="208"
+          class="h-full w-full object-cover"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div
+          class="hidden h-full w-full flex-col items-center justify-center bg-surface text-center dark:bg-surface-dark"
+          aria-hidden="true"
+        >
+          <span class="font-display text-5xl text-accent">{profile.shortMark}</span>
+          <span class="mt-1 text-xs text-muted dark:text-muted-dark">{profile.location}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stat Strip -->
+  <StatStrip />
+
+  <!-- The roles I cover -->
+  <section class="mt-20">
+    <h2 class="font-display text-3xl tracking-tight text-ink dark:text-ink-dark">
+      The roles I cover
+    </h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {
+        profile.roles.map((role) => (
+          <div class="rounded-xl border border-border bg-card p-6 dark:border-border-dark dark:bg-card-dark">
+            <h3 class="text-base font-semibold text-ink dark:text-ink-dark">
+              {role.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted dark:text-muted-dark">
+              {role.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- How I make the call -->
+  <section class="mt-20">
+    <h2 class="font-display text-3xl tracking-tight text-ink dark:text-ink-dark">
+      How I make the call
+    </h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {
+        profile.principles.map((item, idx) => (
+          <div class="rounded-xl border border-border bg-card p-6 dark:border-border-dark dark:bg-card-dark">
+            <span class="text-xs font-semibold uppercase tracking-wider text-accent">
+              0{idx + 1}
+            </span>
+            <h3 class="mt-2 text-base font-semibold text-ink dark:text-ink-dark">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted dark:text-muted-dark">
+              {item.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Toolkit -->
+  <section class="mt-20">
+    <h2 class="font-display text-3xl tracking-tight text-ink dark:text-ink-dark">
+      Toolkit
+    </h2>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2">
+      {
+        profile.toolkit.map((group) => (
+          <div class="rounded-xl border border-border bg-card p-6 dark:border-border-dark dark:bg-card-dark">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-accent">
+              {group.group}
+            </h3>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li class="rounded-md bg-surface px-2.5 py-1 text-xs font-medium text-ink dark:bg-surface-dark dark:text-ink-dark">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Selected work -->
+  <section class="mt-20">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 class="font-display text-3xl tracking-tight text-ink dark:text-ink-dark">
+        Selected work
+      </h2>
+      <a
+        href="/work"
+        class="text-sm font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        View all 10 projects &rarr;
+      </a>
+    </div>
+    <div class="mt-6 grid gap-5 md:grid-cols-3">
+      {
+        featuredWork.map((item) => (
+          <a
+            href={`/work/${item.slug}`}
+            class="group flex flex-col justify-between rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-border-dark dark:bg-card-dark dark:hover:border-accent"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-medium text-muted dark:text-muted-dark">
+                  {item.platform}
+                </span>
+                <span class="rounded-full bg-accent/10 px-2.5 py-0.5 font-medium text-accent">
+                  {item.scale}
+                </span>
+              </div>
+              <h3 class="mt-3 text-lg font-semibold text-ink transition-colors group-hover:text-accent dark:text-ink-dark">
+                {item.name}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted dark:text-muted-dark">
+                {item.problem}
+              </p>
+            </div>
+            <p class="mt-5 border-t border-border pt-3 text-xs font-medium text-ink dark:border-border-dark dark:text-ink-dark">
+              {item.role}
+            </p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
