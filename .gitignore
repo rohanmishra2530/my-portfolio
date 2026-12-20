@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# environment variables
+.env
+.env.*
+!.env.example
+
+# macOS / Windows / Linux OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editor / logs
+.vscode/
+*.log
+npm-debug.log*
