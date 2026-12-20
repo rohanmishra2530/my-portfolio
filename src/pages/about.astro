@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout
+  title={`About — ${profile.name}`}
+  description="From operations at Vivanta Edu Tech to Customer Success and Product Management across 150+ B2B SaaS accounts."
+>
+  <article class="max-w-3xl">
+    <p class="text-sm font-medium uppercase tracking-wider text-accent">About</p>
+    <h1 class="mt-2 font-display text-4xl tracking-tight text-ink dark:text-ink-dark sm:text-5xl">
+      From operations to customer success to shipping product.
+    </h1>
+
+    <div class="mt-8 space-y-5 text-base leading-relaxed text-muted dark:text-muted-dark">
+      <p>
+        I started in operations at Vivanta Edu Tech in New Delhi, where I coordinated delivery across academic, operations, IT, and support teams and served as the primary escalation owner for institutional clients. That role taught me how quickly unclear requirements turn into delivery bottlenecks.
+      </p>
+      <p>
+        In 2021, I joined Creator Economy Tech (AppX &amp; CreatorX) in Noida. Over the last four-plus years, I have grown into leading Customer Success and owning the customer-facing product agenda across 150+ B2B SaaS accounts and a ₹9 Cr+ ARR portfolio.
+      </p>
+      <p>
+        Day to day, I sit between clients, Product, Engineering, and QA: running Voice of Customer loops, scoping custom requirements through POCs, prioritising issues against business impact, and coordinating UAT and releases across web and Android/iOS products.
+      </p>
+      <p>
+        To formalise this product foundation, I am currently pursuing an MBA in IT Management (Product Management) at SVKM's NMIMS.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <a
+        href={profile.resumePath}
+        download
+        class="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        Download resume (PDF)
+      </a>
+    </div>
+
+    <!-- Education -->
+    <section class="mt-16 border-t border-border pt-10 dark:border-border-dark">
+      <h2 class="font-display text-2xl tracking-tight text-ink dark:text-ink-dark">
+        Education
+      </h2>
+      <ul class="mt-5 space-y-4">
+        {
+          profile.education.map((edu) => (
+            <li class="flex flex-col justify-between gap-1 rounded-xl border border-border bg-card p-5 dark:border-border-dark dark:bg-card-dark sm:flex-row sm:items-center">
+              <div>
+                <h3 class="text-base font-semibold text-ink dark:text-ink-dark">
+                  {edu.degree}
+                </h3>
+                <p class="text-sm text-muted dark:text-muted-dark">{edu.institution}</p>
+              </div>
+              <span class="text-xs font-medium text-accent">{edu.period}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Certifications -->
+    <section class="mt-12 border-t border-border pt-10 dark:border-border-dark">
+      <h2 class="font-display text-2xl tracking-tight text-ink dark:text-ink-dark">
+        Certifications
+      </h2>
+      <ul class="mt-5 space-y-4">
+        {
+          profile.certifications.map((cert) => (
+            <li class="flex flex-col justify-between gap-1 rounded-xl border border-border bg-card p-5 dark:border-border-dark dark:bg-card-dark sm:flex-row sm:items-center">
+              <div>
+                <h3 class="text-base font-semibold text-ink dark:text-ink-dark">
+                  {cert.name}
+                </h3>
+                <p class="text-sm text-muted dark:text-muted-dark">{cert.issuer}</p>
+              </div>
+              <span class="text-xs font-medium text-muted dark:text-muted-dark">
+                {cert.date}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Languages -->
+    <section class="mt-12 border-t border-border pt-10 dark:border-border-dark">
+      <h2 class="font-display text-2xl tracking-tight text-ink dark:text-ink-dark">
+        Languages
+      </h2>
+      <ul class="mt-4 flex flex-wrap gap-3">
+        {
+          profile.languages.map((lang) => (
+            <li class="rounded-lg border border-border bg-card px-4 py-2 text-sm text-ink dark:border-border-dark dark:bg-card-dark dark:text-ink-dark">
+              <span class="font-medium">{lang.name}</span>{' '}
+              <span class="text-muted dark:text-muted-dark">({lang.level})</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
