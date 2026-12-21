@@ -4,6 +4,7 @@ import { jokes } from '@/data/jokes';
 import { HeroCanvas } from '@/components/three/HeroCanvas';
 import { StatStrip } from '@/components/StatStrip';
 import { TiltCard } from '@/components/TiltCard';
+import { TiltSurface } from '@/components/TiltSurface';
 import { FlightTimeline } from '@/components/FlightTimeline';
 
 export default function HomePage() {
@@ -153,7 +154,7 @@ export default function HomePage() {
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {profile.principles.map((item, idx) => (
-            <div
+            <TiltSurface
               key={item.title}
               className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
             >
@@ -164,7 +165,7 @@ export default function HomePage() {
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
                 {item.description}
               </p>
-            </div>
+            </TiltSurface>
           ))}
         </div>
       </section>
@@ -180,7 +181,7 @@ export default function HomePage() {
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {profile.roles.map((role) => (
-            <div
+            <TiltSurface
               key={role.title}
               className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
             >
@@ -190,7 +191,7 @@ export default function HomePage() {
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
                 {role.description}
               </p>
-            </div>
+            </TiltSurface>
           ))}
         </div>
       </section>
@@ -218,7 +219,7 @@ export default function HomePage() {
 
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           {profile.flightPlan.map((leg) => (
-            <div
+            <TiltSurface
               key={leg.code}
               className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
             >
@@ -239,7 +240,7 @@ export default function HomePage() {
               <p className="mt-3 border-t border-[var(--border-subtle)] pt-3 text-sm text-[var(--text-muted)]">
                 {leg.highlight}
               </p>
-            </div>
+            </TiltSurface>
           ))}
         </div>
       </section>
@@ -255,18 +256,20 @@ export default function HomePage() {
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {profile.testimonials.map((t, i) => (
-            <blockquote
+            <TiltSurface
               key={i}
               className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
             >
-              <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-                &ldquo;{t.quote}&rdquo;
-              </p>
-              <footer className="mt-5 border-t border-[var(--border-subtle)] pt-3">
-                <p className="text-sm font-semibold text-[var(--text-primary)]">{t.name}</p>
-                <p className="font-mono text-xs text-[var(--text-muted)]">{t.title}</p>
-              </footer>
-            </blockquote>
+              <blockquote>
+                <p className="text-sm leading-relaxed text-[var(--text-muted)]">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+                <footer className="mt-5 border-t border-[var(--border-subtle)] pt-3">
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">{t.name}</p>
+                  <p className="font-mono text-xs text-[var(--text-muted)]">{t.title}</p>
+                </footer>
+              </blockquote>
+            </TiltSurface>
           ))}
         </div>
       </section>
@@ -282,7 +285,7 @@ export default function HomePage() {
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {profile.toolkit.map((group) => (
-            <div
+            <TiltSurface
               key={group.group}
               className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
             >
@@ -299,7 +302,7 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </TiltSurface>
           ))}
         </div>
       </section>
