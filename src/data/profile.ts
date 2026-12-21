@@ -108,19 +108,22 @@ export const profile = {
   ],
   testimonials: [
     {
-      quote: '[ADD: Real quote from an engineering lead or product peer]',
-      name: '[ADD: Name]',
-      title: '[ADD: Title & Company]',
+      quote:
+        'I had the pleasure of working directly with Rohan at AppX, and I can confidently say that he was an invaluable member of our team. Rohan is not only highly diligent and hardworking, but he also approaches every task with a positive and cooperative attitude. His ability to build strong relationships with clients and colleagues alike stands out, as does his dedication to ensuring our customers had the best possible experience. No matter how challenging the situation, Rohan remained focused, reliable, and always willing to go the extra mile.',
+      name: 'Anuj Gupta',
+      title: 'Ex-CTO @ AppX | YC S21',
     },
     {
-      quote: '[ADD: Real quote from a B2B SaaS client or stakeholder]',
-      name: '[ADD: Name]',
-      title: '[ADD: Title & Company]',
+      quote:
+        "Super quick. That's all. That's Rohan. He understands the value of time. Basically someone that gets the work done in time. And most customers need just this. I am assuming his work would increase client retention and success both.",
+      name: 'Paritosh Sharma',
+      title: 'Educator and Narrative Shaper with 800K followers and 190M views',
     },
     {
-      quote: '[ADD: Real quote from a manager or executive]',
-      name: '[ADD: Name]',
-      title: '[ADD: Title & Company]',
+      quote:
+        'Rohan has been my success manager for around a year now and has been incredibly supportive. He has been available at all times, handled all requests patiently and helped as much as possible. Love his attitude towards work and grateful to have him!',
+      name: 'Keerti Purswani',
+      title: 'Founder - Educosys | Teacher | YouTuber (400K+ Subs) | LinkedIn Top Voice 2022',
     },
   ],
   toolkit: [
