@@ -15,6 +15,7 @@ export default function HomePage() {
       problem:
         'Balancing high-frequency feature requests with release stability for 10M+ exam-prep learners.',
       role: 'Feature prioritisation, UAT, release coordination',
+      externalUrl: 'https://play.google.com/store/apps/details?id=com.careerwill.careerwillapp',
     },
     {
       slug: 'sourav-joshi-vlogs',
@@ -24,6 +25,7 @@ export default function HomePage() {
       problem:
         'Translating creator and audience needs into reliable mobile feature rollouts at 1M+ scale.',
       role: 'Owned requirements, feature rollout, release tracking',
+      externalUrl: 'https://play.google.com/store/apps/details?id=com.maztvn.zrrnnx',
     },
     {
       slug: 'indias-got-latent',
@@ -33,6 +35,7 @@ export default function HomePage() {
       problem:
         'Scoping and shipping mobile features quickly for a fast-growing comedy show community.',
       role: 'Scoped features, coordinated releases with the dev team',
+      externalUrl: 'https://play.google.com/store/apps/details?id=com.umdeos.bdwjdx',
     },
   ];
 
@@ -132,6 +135,7 @@ export default function HomePage() {
               title={item.title}
               problem={item.problem}
               role={item.role}
+              externalUrl={item.externalUrl}
             />
           ))}
         </div>

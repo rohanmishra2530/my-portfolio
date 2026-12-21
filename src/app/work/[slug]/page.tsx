@@ -1,8 +1,30 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ExternalLink } from 'lucide-react';
 import { getAllWork, getWorkBySlug } from '@/lib/work';
 import { siteConfig } from '@/data/profile';
+
+const COMPANY_PRODUCTS = [
+  {
+    name: 'StreamOS',
+    scale: '50K+ users',
+    description: 'Live streaming and webinar platform.',
+    url: 'https://streamos.in/',
+  },
+  {
+    name: 'TeachX',
+    scale: '10K+ users',
+    description: 'EdTech and virtual learning platform.',
+    url: 'https://teachx.in/',
+  },
+  {
+    name: 'Webinar.gg',
+    scale: '100K+ web users',
+    description: 'Webinar and live broadcasting platform.',
+    url: 'https://webinar.gg/',
+  },
+];
 
 export async function generateStaticParams() {
   return getAllWork().map((item) => ({ slug: item.slug }));
@@ -37,6 +59,7 @@ export default async function CaseStudyPage({
   const prev = index > 0 ? all[index - 1] : null;
   const next = index < all.length - 1 ? all[index + 1] : null;
   const displayTitle = siteConfig.showClientNames ? item.title : item.genericTitle;
+  const isCompanyPlatform = ['streamos', 'teachx', 'webinar-gg'].includes(item.slug);
 
   return (
     <article className="max-w-3xl">
@@ -62,16 +85,17 @@ export default async function CaseStudyPage({
         </h1>
 
         {item.externalUrl && (
-          <p className="mt-3">
+          <div className="mt-5">
             <a
               href={item.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs text-[#D8B36A] hover:underline"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#5B3FD6] px-5 py-2.5 text-sm font-semibold text-[#F5F0E6] transition-colors hover:bg-[#9B7BFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8B36A]"
             >
-              Visit {item.externalUrl} &nearr;
+              <span>View live product</span>
+              <ExternalLink className="h-4 w-4" />
             </a>
-          </p>
+          </div>
         )}
       </header>
 
@@ -92,6 +116,28 @@ export default async function CaseStudyPage({
           <p className="mt-2 text-base leading-relaxed text-[var(--text-muted)]">
             {item.context}
           </p>
+          {isCompanyPlatform && (
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              {COMPANY_PRODUCTS.map((prod) => (
+                <a
+                  key={prod.name}
+                  href={prod.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[#D8B36A]"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-[var(--text-primary)] group-hover:text-[#D8B36A]">
+                      {prod.name}
+                    </span>
+                    <ExternalLink className="h-3.5 w-3.5 text-[var(--text-muted)] group-hover:text-[#D8B36A]" />
+                  </div>
+                  <p className="mt-1 font-mono text-xs text-[#D8B36A]">{prod.scale}</p>
+                  <p className="mt-2 text-xs text-[var(--text-muted)]">{prod.description}</p>
+                </a>
+              ))}
+            </div>
+          )}
         </section>
 
         <section>
@@ -121,16 +167,6 @@ export default async function CaseStudyPage({
           </p>
         </section>
 
-        {/* Artefact placeholder */}
-        <section className="rounded-2xl border border-dashed border-[#D8B36A]/40 bg-[var(--bg-surface)] p-6">
-          <p className="font-mono text-xs uppercase tracking-wider text-[#D8B36A]">
-            Artefact
-          </p>
-          <p className="mt-2 font-mono text-sm text-[var(--text-muted)]">
-            {item.artefactLabel}
-          </p>
-        </section>
-
         <section>
           <h2 className="font-mono text-xs uppercase tracking-wider text-[#D8B36A]">
             6. Outcome
@@ -149,9 +185,18 @@ export default async function CaseStudyPage({
           </p>
         </section>
 
+        <section className="rounded-2xl border border-dashed border-[#D8B36A]/40 bg-[var(--bg-surface)] p-6">
+          <h2 className="font-mono text-xs uppercase tracking-wider text-[#D8B36A]">
+            8. Artefacts
+          </h2>
+          <p className="mt-2 font-mono text-sm text-[var(--text-muted)]">
+            {item.artefactLabel}
+          </p>
+        </section>
+
         <section>
           <h2 className="font-mono text-xs uppercase tracking-wider text-[#D8B36A]">
-            8. Tags
+            9. Tags
           </h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {item.tags.map((tag) => (

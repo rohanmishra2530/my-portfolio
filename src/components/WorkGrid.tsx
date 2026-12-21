@@ -55,6 +55,7 @@ export function WorkGrid({
             title={showClientNames ? item.title : item.genericTitle}
             problem={item.problem}
             role={item.role}
+            externalUrl={item.externalUrl}
           />
         ))}
       </div>
