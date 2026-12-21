@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-base: #F5F0E6;
+  --bg-surface: #EDE6D8;
+  --bg-surface-2: #E4DAC8;
+  --text-primary: #0A0D1C;
+  --text-muted: #4A4E69;
+  --border-subtle: rgba(10, 13, 28, 0.12);
+  --violet: #5B3FD6;
+  --orchid: #9B7BFF;
+  --gold: #D8B36A;
+  --coral: #FF6F5B;
+}
+
+html.dark {
+  --bg-base: #0A0D1C;
+  --bg-surface: #151A3D;
+  --bg-surface-2: #2A1442;
+  --text-primary: #F5F0E6;
+  --text-muted: #B8B3C7;
+  --border-subtle: rgba(245, 240, 230, 0.12);
+}
+
+@theme {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter-tight), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+html {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
