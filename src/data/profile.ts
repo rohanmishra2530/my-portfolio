@@ -19,7 +19,7 @@ export const profile = {
   email: 'rohanmishra.x30@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rohan-mishra-288080202',
   github: 'https://github.com/rohanmishra2530',
-  resumePath: '/cv/Rohan%20Resume.pdf',
+  resumePath: '/cv/Rohan%20Product%20Manager%20Resume.pdf',
   photoPath: '/images/rohan.jpg',
   languages: [
     { name: 'Hindi', level: 'Native' },
