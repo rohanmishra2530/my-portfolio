@@ -9,7 +9,7 @@ export const jokes = {
     subtitle: 'Back to the roadmap.',
   },
   loadingText: 'Prioritising the backlog...',
-  footerLine: 'Shipped from Noida. Powered by chai and Jira tickets.',
+  footerLine: 'Shipped from Noida. Powered by coffee, roadmaps and scope creep.',
   konamiLabel: 'Scope creep',
   skillTooltips: {
     Jira: 'Where good ideas go to get a ticket number.',
