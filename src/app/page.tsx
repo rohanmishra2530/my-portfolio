@@ -26,13 +26,13 @@ export default function HomePage() {
       role: 'Owned requirements, feature rollout, release tracking',
     },
     {
-      slug: 'jobroute',
-      title: 'JobRoute',
-      platform: 'Founder Project',
-      scale: 'Web',
+      slug: 'indias-got-latent',
+      title: siteConfig.showClientNames ? "India's Got Latent" : 'Leading Comedy Show App',
+      platform: 'Android',
+      scale: '1M+ downloads',
       problem:
-        'Helping Indian students navigate career paths with structured, AI-assisted guidance.',
-      role: 'Product vision, roadmap, MVP prioritisation, launch',
+        'Scoping and shipping mobile features quickly for a fast-growing comedy show community.',
+      role: 'Scoped features, coordinated releases with the dev team',
     },
   ];
 
@@ -173,7 +173,7 @@ export default function HomePage() {
           The roles I <span className="italic text-[#D8B36A]">cover</span>
         </h2>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {profile.roles.map((role) => (
             <div
               key={role.title}

@@ -18,7 +18,7 @@ export const profile = {
   availability: 'Open to Product Manager roles',
   email: 'rohanmishra.x30@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rohan-mishra-288080202',
-  github: '', // [ADD: GitHub URL]
+  github: 'https://github.com/rohanmishra2530',
   resumePath: '/cv/Rohan-Mishra-Resume.pdf',
   photoPath: '/images/rohan.jpg',
   languages: [
@@ -64,11 +64,6 @@ export const profile = {
       title: 'Product Operations / Delivery',
       description:
         'Build onboarding playbooks, SOPs, and UAT workflows that cut onboarding time by 30% and hold 95%+ SLA adherence.',
-    },
-    {
-      title: 'Business Analyst',
-      description:
-        'Translate ambiguous client requests into clear user stories, POCs, and testable acceptance criteria for engineering.',
     },
   ],
   principles: [
