@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { profile } from '@/data/profile';
+import { FlightTimeline } from '@/components/FlightTimeline';
 
 export const metadata: Metadata = {
   title: 'Experience',
@@ -19,6 +20,8 @@ export default function ExperiencePage() {
       <p className="mt-4 text-base text-[var(--text-muted)]">
         Expand each role to see responsibilities grouped by Product, Delivery, and Customer outcomes.
       </p>
+
+      <FlightTimeline />
 
       <div className="mt-10 space-y-6">
         {profile.experience.map((exp, index) => (

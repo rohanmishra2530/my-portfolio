@@ -4,6 +4,7 @@ import { jokes } from '@/data/jokes';
 import { HeroCanvas } from '@/components/three/HeroCanvas';
 import { StatStrip } from '@/components/StatStrip';
 import { TiltCard } from '@/components/TiltCard';
+import { FlightTimeline } from '@/components/FlightTimeline';
 
 export default function HomePage() {
   const featuredWork = [
@@ -213,7 +214,9 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+        <FlightTimeline />
+
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
           {profile.flightPlan.map((leg) => (
             <div
               key={leg.code}

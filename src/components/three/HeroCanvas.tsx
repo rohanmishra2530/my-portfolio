@@ -19,11 +19,13 @@ function BacklogCard({
   speed: number;
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
+  const [hovered, setHovered] = useState(false);
 
   useFrame((state) => {
     if (!meshRef.current) return;
     const t = state.clock.getElapsedTime() * speed;
-    const scrollProgress = Math.min(window.scrollY / 600, 1);
+    const isWide = window.innerWidth >= 1024;
+    const scrollProgress = isWide ? Math.min(window.scrollY / 600, 1) : 0;
     meshRef.current.rotation.x =
       rotation[0] * (1 - scrollProgress * 0.5) +
       Math.sin(t * 0.6) * 0.1 +
@@ -33,16 +35,26 @@ function BacklogCard({
       Math.cos(t * 0.5) * 0.12 +
       state.pointer.x * 0.16;
     meshRef.current.position.y = position[1] + Math.sin(t * 0.8) * 0.08;
+    const targetScale = hovered ? 1.08 : 1;
+    meshRef.current.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.12);
   });
 
   return (
     <Float speed={1.4} rotationIntensity={0.25} floatIntensity={0.45}>
-      <mesh ref={meshRef} position={position} rotation={rotation}>
+      <mesh
+        ref={meshRef}
+        position={position}
+        rotation={rotation}
+        onPointerOver={() => setHovered(true)}
+        onPointerOut={() => setHovered(false)}
+      >
         <boxGeometry args={[1.5, 0.95, 0.06]} />
         <meshStandardMaterial
           color={color}
           metalness={metalness}
           roughness={0.22}
+          emissive={hovered ? '#D8B36A' : '#000000'}
+          emissiveIntensity={hovered ? 0.25 : 0}
           transparent
           opacity={0.86}
         />
