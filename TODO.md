@@ -1,7 +1,6 @@
 # TODO & Open Placeholders
 
 ## Missing assets
-- [ ] `public/cv/Rohan-Mishra-Resume.pdf` — Add your resume PDF (keep your phone number in the PDF only, not on the site).
 - [ ] `public/images/rohan.jpg` — Add your profile photo.
 - [ ] `public/images/og-default.png` — Add a 1200x630 Open Graph social preview image.
 
