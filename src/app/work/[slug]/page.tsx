@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { ExternalLink } from 'lucide-react';
 import { getAllWork, getWorkBySlug } from '@/lib/work';
 import { siteConfig } from '@/data/profile';
+import { artefactsBySlug } from '@/data/artefacts';
+import { ArtefactCard } from '@/components/ArtefactCard';
 
 export async function generateStaticParams() {
   return getAllWork().map((item) => ({ slug: item.slug }));
@@ -38,6 +40,7 @@ export default async function CaseStudyPage({
   const prev = index > 0 ? all[index - 1] : null;
   const next = index < all.length - 1 ? all[index + 1] : null;
   const displayTitle = siteConfig.showClientNames ? item.title : item.genericTitle;
+  const artefacts = artefactsBySlug[item.slug] || [];
 
   return (
     <article className="max-w-3xl">
@@ -141,13 +144,11 @@ export default async function CaseStudyPage({
           </p>
         </section>
 
-        <section className="rounded-2xl border border-dashed border-[#D8B36A]/40 bg-[var(--bg-surface)] p-6">
-          <h2 className="font-mono text-xs uppercase tracking-wider text-[#D8B36A]">
+        <section>
+          <h2 className="mb-3 font-mono text-xs uppercase tracking-wider text-[#D8B36A]">
             8. Artefacts
           </h2>
-          <p className="mt-2 font-mono text-sm text-[var(--text-muted)]">
-            {item.artefactLabel}
-          </p>
+          <ArtefactCard items={artefacts} />
         </section>
 
         <section>

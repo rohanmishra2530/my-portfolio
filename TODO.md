@@ -12,8 +12,21 @@
 ## Humour copy (`src/data/jokes.ts`) `[EDIT]`
 - [ ] `[EDIT]` Review and personalise `notFound`, `loadingText`, `footerLine`, `konamiLabel`, `skillTooltips`, `releaseNotes`, and `wontDoThisQuarter` in `src/data/jokes.ts`.
 
-## Case study `[ADD]` and `[CONFIRM]` markers (`content/work/*.mdx`)
+## Case study `[CONFIRM]` items (`content/work/*.mdx`)
 - [ ] `[CONFIRM]` **Career Will App** (`career-will.mdx`): Confirm *What I'd do differently* section.
 - [ ] `[CONFIRM]` **JobRoute** (`jobroute.mdx`): Confirm live status on Google Play, *Trade-offs and decisions*, and *What I'd do differently*.
-- [ ] `[ADD]` **StreamOS, TeachX, Webinar.gg** (`streamos.mdx`, `teachx.mdx`, `webinar-gg.mdx`): Fill in *Trade-offs and decisions* and *What I'd do differently*.
-- [ ] `[ADD]` **Artefacts** (`artefactLabel`) across all 10 files in `content/work/`: Replace placeholder descriptions with real redacted artefacts.
+- [ ] `[CONFIRM]` **StreamOS** (`streamos.mdx`): Confirm *Trade-offs and decisions* and *What I'd do differently*.
+- [ ] `[CONFIRM]` **TeachX** (`teachx.mdx`): Confirm *Trade-offs and decisions* and *What I'd do differently*.
+- [ ] `[CONFIRM]` **Webinar.gg** (`webinar-gg.mdx`): Confirm *Trade-offs and decisions* and *What I'd do differently*.
+
+## Artefacts (`src/data/artefacts.ts`) `[REPLACE with real artefact]`
+- [ ] `[REPLACE with real artefact]` **Career Will App** (`career-will`): Aspirant journey map, Before/After UI flow, Impact vs Effort 2x2, Release & UAT checklist.
+- [ ] `[REPLACE with real artefact]` **Sourav Joshi Vlogs** (`sourav-joshi-vlogs`): Engagement feature map, Engagement loop, Release timeline.
+- [ ] `[REPLACE with real artefact]` **India's Got Latent** (`indias-got-latent`): Audience insight card, Subscription-to-exclusive flow, Join Latent form wireframe.
+- [ ] `[REPLACE with real artefact]` **Rojgar with Ankit** (`rojgar-with-ankit`): Competitor feature matrix (20+ apps), Phased roadmap, Test-analysis wireframe.
+- [ ] `[REPLACE with real artefact]` **Bada Business Community** (`bada-business-community`): Information architecture, Roles & access table, Requirements checklist.
+- [ ] `[REPLACE with real artefact]` **Vidyagram** (`vidyagram`): Competitor gap table, Course-builder flow, Free mock-test wireframe.
+- [ ] `[REPLACE with real artefact]` **JobRoute** (`jobroute`): Core feature map, Status-based onboarding flow, Upcoming roadmap.
+- [ ] `[REPLACE with real artefact]` **StreamOS** (`streamos`): Go-live flow wireframe, End-to-end test checklist, Feedback-to-roadmap flow.
+- [ ] `[REPLACE with real artefact]` **TeachX** (`teachx`): Teacher set-up flow wireframe, Teaching flow E2E checklist, Coordination cadence.
+- [ ] `[REPLACE with real artefact]` **Webinar.gg** (`webinar-gg`): Attendee one-click join flow, Host pre-event checklist, Cross-browser & device matrix.
