@@ -368,116 +368,203 @@ export const artefactsBySlug: Record<string, ArtefactItem[]> = {
   ],
   streamos: [
     {
-      id: 'so-golive',
-      title: 'Go-Live Flow Wireframe',
-      whatThisShows: 'Simplified 4-step live streaming workflow.',
+      id: 'so-journey',
+      title: 'Teacher Journey',
+      whatThisShows: 'End-to-end teacher flow from subscription to monitoring usage.',
+      visual: {
+        type: 'flow',
+        steps: [
+          'Buy subscription',
+          'Create live class',
+          'Upload recorded class & PDF',
+          'Customise player',
+          'Monitor usage',
+        ],
+      },
+    },
+    {
+      id: 'so-player',
+      title: 'Player Customisation Wireframe',
+      whatThisShows: 'Illustrative player branding, controls, and layout options.',
       visual: {
         type: 'wireframe',
         screens: [
           {
-            name: 'Go-Live Flow',
-            blocks: ['1. Set up stream', '2. Go live', '3. Viewers join', '4. End & review'],
+            name: 'Player Settings',
+            blocks: ['Institute logo & accent', 'Playback speed & quality', 'Watermark & layout'],
           },
         ],
+      },
+    },
+    {
+      id: 'so-usage',
+      title: 'Usage & Bandwidth Dashboard Mock',
+      whatThisShows: 'Illustrative usage and bandwidth view (all values shown as sample).',
+      visual: {
+        type: 'table',
+        headers: ['Metric', 'Status', 'Notes'],
+        rows: [
+          ['Live streaming hours', 'Sample', 'Tracked per billing cycle'],
+          ['Storage used (videos & PDFs)', 'Sample', 'Includes recorded classes'],
+          ['Bandwidth consumed', 'Sample', 'Updated in near real time'],
+        ],
+      },
+    },
+    {
+      id: 'so-drm',
+      title: 'DRM & Playback Protection Flow',
+      whatThisShows: 'How content is protected while keeping playback smooth.',
+      visual: {
+        type: 'flow',
+        steps: ['Upload / Go live', 'Encrypt stream', 'Verify session token', 'Protected playback'],
       },
     },
     {
       id: 'so-test',
       title: 'End-to-End Test Checklist',
-      whatThisShows: 'Reliability checks before every StreamOS release.',
+      whatThisShows: 'Verification gates across subscription, streaming, DRM, and low bandwidth.',
       visual: {
         type: 'checklist',
         items: [
-          { label: 'Stream setup & RTMP/web ingest', checked: true },
-          { label: 'One-click go-live transition', checked: true },
-          { label: 'Viewer join & playback', checked: true },
-          { label: 'Low-bandwidth adaptive fallback', checked: true },
-          { label: 'Chat & live interaction', checked: true },
-          { label: 'Clean end-of-stream & recording', checked: true },
+          { label: 'Subscription purchase & plan activation', checked: true },
+          { label: 'Go-live & recorded class upload', checked: true },
+          { label: 'PDF upload & player customisation', checked: true },
+          { label: 'Usage & bandwidth view accuracy', checked: true },
+          { label: 'DRM & playback on low bandwidth', checked: true },
         ],
-      },
-    },
-    {
-      id: 'so-feedback',
-      title: 'Feedback-to-Roadmap Flow',
-      whatThisShows: 'How client and senior feedback turns into shipped releases.',
-      visual: {
-        type: 'flow',
-        steps: ['Client & senior feedback', 'Triage', 'Prioritise', 'Build', 'Test', 'Release'],
       },
     },
   ],
   teachx: [
     {
-      id: 'tx-setup',
-      title: 'Teacher Set-up Flow Wireframe',
-      whatThisShows: 'Clean 4-step onboarding for educators.',
+      id: 'tx-workflow',
+      title: 'Teacher Workflow Diagram',
+      whatThisShows: 'One workspace from question bank to Telegram polls and checking.',
+      visual: {
+        type: 'flow',
+        steps: [
+          'Add questions to bank',
+          'Build paper (choose format)',
+          'Export',
+          'Post quiz poll to Telegram',
+          'Check descriptive answers',
+        ],
+      },
+    },
+    {
+      id: 'tx-formats',
+      title: 'Question Paper Formats Matrix',
+      whatThisShows: 'Illustrative paper formats and configurable options.',
+      visual: {
+        type: 'table',
+        headers: ['Format', 'Sections', 'Marking Scheme', 'Export'],
+        rows: [
+          ['Objective', 'Single / Multi-choice', 'Positive & negative', 'PDF / Online'],
+          ['Subjective', 'Short / Long answer', 'Step-wise marks', 'PDF'],
+          ['Mixed', 'Objective + Subjective', 'Combined weightage', 'PDF / Online'],
+        ],
+      },
+    },
+    {
+      id: 'tx-telegram',
+      title: 'Telegram Control Wireframe',
+      whatThisShows: 'One dashboard managing multiple Telegram channels and quiz polls.',
       visual: {
         type: 'wireframe',
         screens: [
           {
-            name: 'Teacher Setup',
-            blocks: ['1. Create class', '2. Add content', '3. Invite learners', '4. Run session'],
+            name: 'Telegram Hub',
+            blocks: ['Connected channels / groups', 'Select questions', 'Create quiz poll'],
           },
         ],
       },
     },
     {
-      id: 'tx-test',
-      title: 'Teaching Flow E2E Checklist',
-      whatThisShows: 'End-to-end verification across educator and learner paths.',
+      id: 'tx-checker',
+      title: 'Descriptive Checker Flow',
+      whatThisShows: 'Teacher reviews descriptive answers and confirms final marks.',
       visual: {
-        type: 'checklist',
-        items: [
-          { label: 'Class creation & schedule', checked: true },
-          { label: 'Content upload & access', checked: true },
-          { label: 'Learner invite & join', checked: true },
-          { label: 'Live session stability', checked: true },
-        ],
+        type: 'flow',
+        steps: ['Upload or open answers', 'Review response', 'Teacher confirms marks'],
       },
     },
     {
-      id: 'tx-rhythm',
-      title: 'Coordination Cadence',
-      whatThisShows: 'Weekly rhythm across founder, developers, and sales.',
+      id: 'tx-test',
+      title: 'End-to-End Test Checklist',
+      whatThisShows: 'Verification across paper creation, bank, checker, and Telegram.',
       visual: {
-        type: 'rhythm',
-        cadence: [
-          { day: 'Monday', focus: 'Triage client & sales feedback', owners: 'PM + Sales' },
-          { day: 'Wednesday', focus: 'Sprint & E2E testing sync', owners: 'PM + Devs' },
-          { day: 'Friday', focus: 'Founder review & release sign-off', owners: 'Founder + PM' },
+        type: 'checklist',
+        items: [
+          { label: 'Multi-format paper creation & export', checked: true },
+          { label: 'Question bank storage & reuse', checked: true },
+          { label: 'Descriptive test checker flow', checked: true },
+          { label: 'Telegram quiz poll & multi-channel management', checked: true },
         ],
       },
     },
   ],
   'webinar-gg': [
     {
-      id: 'wg-join',
-      title: 'Attendee One-Click Join Flow',
-      whatThisShows: 'Zero-install browser flow for 100K+ web attendees.',
+      id: 'wg-roles',
+      title: 'Webinar Roles Diagram',
+      whatThisShows: 'Host, up to 5 Co-hosts, Attendees, and the raise-hand to stage path.',
       visual: {
-        type: 'flow',
-        steps: ['Click invite link', 'One-click join', 'Watch in browser', 'Interact live'],
+        type: 'hub',
+        center: '1 Host',
+        spokes: [
+          { title: 'Up to 5 Co-hosts', detail: 'Co-manage room & stage' },
+          { title: 'Attendees', detail: 'Join web-first, watch & raise hand' },
+          { title: 'Stage Control', detail: 'Host brings attendee on stage' },
+        ],
       },
     },
     {
-      id: 'wg-checklist',
-      title: 'Host Pre-Event Checklist',
-      whatThisShows: 'Standardised checks so every webinar starts clean.',
+      id: 'wg-stage',
+      title: 'Raise-Hand to Stage Flow',
+      whatThisShows: 'Controlled audience participation without open-mic chaos.',
       visual: {
-        type: 'checklist',
-        items: [
-          { label: 'Audio & camera check', checked: true },
-          { label: 'Screen-share permissions', checked: true },
-          { label: 'Attendee join link verified', checked: true },
-          { label: 'Backup network ready', checked: true },
+        type: 'flow',
+        steps: [
+          'Attendee raises hand',
+          'Host approves',
+          'Camera & mic enabled',
+          'Back to audience',
+        ],
+      },
+    },
+    {
+      id: 'wg-upsell',
+      title: 'Upsell Panel Wireframe',
+      whatThisShows: 'Host adds PDF and redirect link; attendee sees them in the room.',
+      visual: {
+        type: 'wireframe',
+        screens: [
+          {
+            name: 'In-Room Upsell',
+            blocks: ['Downloadable PDF', 'Redirect link CTA', 'Live attendee view'],
+          },
+        ],
+      },
+    },
+    {
+      id: 'wg-compare',
+      title: 'Webinar.gg vs Typical Meeting Tools',
+      whatThisShows: 'Neutral comparison of webinar-first capabilities.',
+      visual: {
+        type: 'table',
+        headers: ['Capability', 'Typical Meeting Tools', 'Webinar.gg'],
+        rows: [
+          ['Room model', 'Many-to-many', 'One host, many attendees'],
+          ['Co-host limit', 'Varies', 'Up to 5 co-hosts'],
+          ['Stage control', 'Open mic by default', 'Raise-hand to stage'],
+          ['In-room upsell', 'Not built-in', 'PDF + redirect link'],
         ],
       },
     },
     {
       id: 'wg-matrix',
-      title: 'Cross-Browser & Device Matrix',
-      whatThisShows: 'Compatibility coverage across browsers and devices.',
+      title: 'Cross-Browser Matrix & Pre-Event Checklist',
+      whatThisShows: 'Browser/device coverage plus host pre-event readiness.',
       visual: {
         type: 'table',
         headers: ['Browser', 'Desktop', 'Android', 'iOS'],
