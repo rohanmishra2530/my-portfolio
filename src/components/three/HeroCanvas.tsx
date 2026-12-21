@@ -23,8 +23,16 @@ function BacklogCard({
   useFrame((state) => {
     if (!meshRef.current) return;
     const t = state.clock.getElapsedTime() * speed;
-    meshRef.current.rotation.x = rotation[0] + Math.sin(t * 0.6) * 0.08 + state.pointer.y * 0.12;
-    meshRef.current.rotation.y = rotation[1] + Math.cos(t * 0.5) * 0.1 + state.pointer.x * 0.15;
+    const scrollProgress = Math.min(window.scrollY / 600, 1);
+    meshRef.current.rotation.x =
+      rotation[0] * (1 - scrollProgress * 0.5) +
+      Math.sin(t * 0.6) * 0.1 +
+      state.pointer.y * 0.14;
+    meshRef.current.rotation.y =
+      rotation[1] * (1 - scrollProgress * 0.5) +
+      Math.cos(t * 0.5) * 0.12 +
+      state.pointer.x * 0.16;
+    meshRef.current.position.y = position[1] + Math.sin(t * 0.8) * 0.08;
   });
 
   return (
@@ -43,6 +51,22 @@ function BacklogCard({
   );
 }
 
+function OrbitRing() {
+  const ringRef = useRef<THREE.Mesh>(null);
+  useFrame((state) => {
+    if (!ringRef.current) return;
+    const t = state.clock.getElapsedTime();
+    ringRef.current.rotation.z = t * 0.12;
+    ringRef.current.rotation.x = Math.PI / 2.4 + Math.sin(t * 0.3) * 0.08;
+  });
+  return (
+    <mesh ref={ringRef} position={[0, 0.1, -0.8]}>
+      <torusGeometry args={[2.1, 0.015, 16, 64]} />
+      <meshStandardMaterial color="#D8B36A" metalness={0.8} roughness={0.2} transparent opacity={0.45} />
+    </mesh>
+  );
+}
+
 function Scene() {
   return (
     <>
@@ -50,6 +74,8 @@ function Scene() {
       <directionalLight position={[4, 5, 4]} intensity={1.4} color="#D8B36A" />
       <pointLight position={[-4, -2, 3]} intensity={2.2} color="#5B3FD6" />
       <pointLight position={[3, -3, 2]} intensity={1.5} color="#9B7BFF" />
+
+      <OrbitRing />
 
       <BacklogCard position={[-1.4, 0.65, 0]} rotation={[0.15, 0.3, -0.08]} color="#151A3D" metalness={0.65} speed={0.8} />
       <BacklogCard position={[0.9, 0.9, -0.5]} rotation={[-0.1, -0.25, 0.06]} color="#5B3FD6" metalness={0.4} speed={1.0} />
@@ -71,9 +97,11 @@ function StaticPoster() {
 export function HeroCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [canRender3D, setCanRender3D] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const lowMemory =
       typeof (navigator as unknown as { deviceMemory?: number }).deviceMemory === 'number' &&
@@ -114,7 +142,8 @@ export function HeroCanvas() {
       {canRender3D ? (
         <Suspense fallback={<StaticPoster />}>
           <Canvas
-            dpr={[1, 1.5]}
+            dpr={isMobile ? [1, 1.25] : [1, 1.5]}
+            gl={{ antialias: !isMobile, powerPreference: 'high-performance' }}
             camera={{ position: [0, 0, 4.6], fov: 42 }}
             frameloop={isVisible ? 'always' : 'demand'}
             className="h-full w-full rounded-3xl"

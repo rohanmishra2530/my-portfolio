@@ -27,7 +27,12 @@ export function TiltCard({
   const [style, setStyle] = useState<React.CSSProperties>({});
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(pointer: coarse)').matches
+    ) {
+      return;
+    }
     const rect = cardRef.current?.getBoundingClientRect();
     if (!rect) return;
     const x = (e.clientX - rect.left) / rect.width;
