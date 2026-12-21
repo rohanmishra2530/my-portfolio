@@ -16,7 +16,7 @@
 - [ ] `[CONFIRM]` **Career Will App** (`career-will.mdx`): Confirm *What I'd do differently* section.
 - [ ] `[CONFIRM]` **JobRoute** (`jobroute.mdx`): Confirm live status on Google Play, *Trade-offs and decisions*, and *What I'd do differently*.
 - [ ] `[CONFIRM]` **StreamOS** (`streamos.mdx`): Confirm *Trade-offs and decisions* and *What I'd do differently*.
-- [ ] `[CONFIRM]` **TeachX** (`teachx.mdx`): Confirm *Trade-offs and decisions* and *What I'd do differently*.
+- [ ] `[CONFIRM]` **TeachX** (`teachx.mdx`): Confirm *What I did* (AI checker E2E testing), *Trade-offs and decisions* (AI first-pass speed vs automatic grading, teacher control), and *What I'd do differently* (earlier AI answer variety testing, teacher review/adjust & feedback button).
 - [ ] `[CONFIRM]` **Webinar.gg** (`webinar-gg.mdx`): Confirm *Trade-offs and decisions* and *What I'd do differently*.
 
 ## Artefacts (`src/data/artefacts.ts`) `[REPLACE with real artefact]`
@@ -28,5 +28,5 @@
 - [ ] `[REPLACE with real artefact]` **Vidyagram** (`vidyagram`): Competitor gap table, Course-builder flow, Free mock-test wireframe.
 - [ ] `[REPLACE with real artefact]` **JobRoute** (`jobroute`): Core feature map, Status-based onboarding flow, Upcoming roadmap.
 - [ ] `[REPLACE with real artefact]` **StreamOS** (`streamos`): Go-live flow wireframe, End-to-end test checklist, Feedback-to-roadmap flow.
-- [ ] `[REPLACE with real artefact]` **TeachX** (`teachx`): Teacher set-up flow wireframe, Teaching flow E2E checklist, Coordination cadence.
+- [ ] `[REPLACE with real artefact]` **TeachX** (`teachx`): Teacher workflow diagram, Question paper formats matrix, Telegram control wireframe, AI descriptive checker flow, AI checker test checklist, End-to-end test checklist.
 - [ ] `[REPLACE with real artefact]` **Webinar.gg** (`webinar-gg`): Attendee one-click join flow, Host pre-event checklist, Cross-browser & device matrix.

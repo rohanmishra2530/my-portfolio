@@ -481,11 +481,31 @@ export const artefactsBySlug: Record<string, ArtefactItem[]> = {
     },
     {
       id: 'tx-checker',
-      title: 'Descriptive Checker Flow',
-      whatThisShows: 'Teacher reviews descriptive answers and confirms final marks.',
+      title: 'AI Descriptive Checker Flow',
+      whatThisShows: 'AI suggests marks and feedback; teacher reviews, adjusts, and saves.',
       visual: {
         type: 'flow',
-        steps: ['Upload or open answers', 'Review response', 'Teacher confirms marks'],
+        steps: [
+          'Teacher uploads or opens answers',
+          'AI suggests marks & feedback',
+          'Teacher reviews & adjusts',
+          'Final marks saved',
+        ],
+      },
+    },
+    {
+      id: 'tx-ai-checklist',
+      title: 'AI Checker Test Checklist',
+      whatThisShows: 'Edge-case testing for the AI-based descriptive test checker.',
+      visual: {
+        type: 'checklist',
+        items: [
+          { label: 'Varied answer styles', checked: true },
+          { label: 'Short vs long answers', checked: true },
+          { label: 'Partially correct answers', checked: true },
+          { label: 'Blank answers', checked: true },
+          { label: 'Teacher override works', checked: true },
+        ],
       },
     },
     {
