@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { Fraunces, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { Anton, Playfair_Display, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { Navbar } from '@/components/Navbar';
@@ -9,9 +9,17 @@ import { KonamiEasterEgg } from '@/components/KonamiEasterEgg';
 import { CustomCursor } from '@/components/CustomCursor';
 import { profile, siteConfig } from '@/data/profile';
 
-const fraunces = Fraunces({
+const anton = Anton({
+  weight: '400',
   subsets: ['latin'],
-  variable: '--font-fraunces',
+  variable: '--font-anton',
+  display: 'swap',
+});
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  style: ['italic'],
+  variable: '--font-playfair',
   display: 'swap',
 });
 
@@ -77,13 +85,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${fraunces.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
+      className={`${anton.variable} ${playfair.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#5B3FD6] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#F5F0E6]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0B0B0C]"
         >
           Skip to content
         </a>

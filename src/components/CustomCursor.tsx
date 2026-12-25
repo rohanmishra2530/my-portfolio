@@ -33,7 +33,7 @@ export function CustomCursor() {
       style={{
         transform: `translate3d(${pos.x - 16}px, ${pos.y - 16}px, 0) scale(${hovering ? 1.45 : 1})`,
       }}
-      className="pointer-events-none fixed left-0 top-0 z-[90] h-8 w-8 rounded-full border border-[#D8B36A]/70 bg-[#D8B36A]/5 transition-transform duration-150 ease-out"
+      className="pointer-events-none fixed left-0 top-0 z-[90] h-8 w-8 rounded-full border border-[var(--accent)]/80 bg-[var(--accent)]/5 transition-transform duration-150 ease-out"
     />
   );
 }

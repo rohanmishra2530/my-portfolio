@@ -59,6 +59,7 @@
     "github-slugger": "^2.0.0",
     "graceful-fs": "^4.2.12",
     "gray-matter": "^4.0.3",
+    "gsap": "^3.15.1",
     "h3": "^1.15.11",
     "hast-util-to-html": "^9.0.7",
     "hast-util-whitespace": "^3.0.0",

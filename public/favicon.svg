@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0A0D1C" />
+  <rect width="64" height="64" rx="14" fill="#0B0B0C" />
   <text
     x="50%"
     y="54%"
@@ -8,7 +8,7 @@
     font-family="Georgia, serif"
     font-style="italic"
     font-size="36"
-    fill="#D8B36A"
+    fill="#1FD18B"
   >
     R.
   </text>

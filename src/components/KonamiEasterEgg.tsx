@@ -67,7 +67,7 @@ export function KonamiEasterEgg() {
             left: `${t.left}%`,
             animation: `fall ${t.duration}s linear ${t.delay}s forwards`,
           }}
-          className="absolute -top-12 rounded-md border border-[#FF6F5B]/60 bg-[#151A3D] px-2.5 py-1 font-mono text-xs text-[#F5F0E6] shadow-lg"
+          className="absolute -top-12 rounded-md border border-[var(--accent)]/60 bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--text)] shadow-lg"
         >
           {jokes.konamiLabel}
         </div>
