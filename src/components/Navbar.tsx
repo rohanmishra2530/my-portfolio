@@ -25,7 +25,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-4 z-50 mx-auto max-w-[1200px] px-4 sm:px-6">
-      <div className="flex items-center justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)]/90 px-4 py-2.5 backdrop-blur-md">
+      <div className="flex items-center justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)]/95 px-4 py-2.5 backdrop-blur-md">
         <Link
           href="/"
           className="font-script text-2xl italic tracking-tight text-[var(--accent)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"

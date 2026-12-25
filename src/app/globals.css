@@ -29,6 +29,13 @@ body {
   overflow-x: hidden;
 }
 
+section[id],
+h1,
+h2,
+h3 {
+  scroll-margin-top: 96px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

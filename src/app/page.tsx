@@ -103,7 +103,7 @@ export default function HomePage() {
   return (
     <div>
       {/* 1. Hero */}
-      <section className="relative pt-4 pb-10">
+      <section id="hero" className="relative pt-4 pb-10">
         <p
           aria-hidden="true"
           className="pointer-events-none select-none font-display text-6xl uppercase leading-none tracking-tight text-[var(--line)]/60 sm:text-8xl lg:text-[9rem]"
@@ -223,7 +223,7 @@ export default function HomePage() {
       <StatStrip />
 
       {/* 3. What I do */}
-      <section className="mt-24">
+      <section id="what-i-do" className="mt-24">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
           Capabilities
         </p>
@@ -253,7 +253,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. Selected projects */}
-      <section className="mt-24">
+      <section id="work" className="mt-24">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
@@ -287,13 +287,16 @@ export default function HomePage() {
       </section>
 
       {/* 5. Work Process */}
-      <section className="mt-24">
+      <section id="process" className="mt-24">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-          How I work
+          HOW I WORK
         </p>
         <h2 className="mt-1 font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
-          Work process
+          From request to release
         </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+          The loop I run every week with clients, Product, Engineering and QA at Creator Economy Tech: a customer request goes in, a shipped, measured feature comes out.
+        </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-5">
           {workProcess.map((p) => (
@@ -314,7 +317,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. Skills & Tools */}
-      <section className="mt-24">
+      <section id="skills" className="mt-24">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
           Stack &amp; Craft
         </p>
@@ -372,7 +375,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. Flight Plan */}
-      <section className="mt-24">
+      <section id="flight-plan" className="mt-24">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
@@ -415,7 +418,7 @@ export default function HomePage() {
       </section>
 
       {/* 9. Kind Words */}
-      <section className="mt-24">
+      <section id="kind-words" className="mt-24">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
           Social Proof
         </p>
@@ -444,7 +447,7 @@ export default function HomePage() {
       </section>
 
       {/* 10. Let's work together */}
-      <section className="mt-24 rounded-3xl border border-[var(--accent)]/40 bg-[var(--surface)] p-8 text-center sm:p-12">
+      <section id="contact" className="mt-24 rounded-3xl border border-[var(--accent)]/40 bg-[var(--surface)] p-8 text-center sm:p-12">
         <h2 className="font-display text-3xl uppercase text-[var(--text)] sm:text-4xl">
           Let&apos;s work together
         </h2>

@@ -7,6 +7,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { KonamiEasterEgg } from '@/components/KonamiEasterEgg';
 import { CustomCursor } from '@/components/CustomCursor';
+import { ScrollProgressNav } from '@/components/ScrollProgressNav';
 import { profile, siteConfig } from '@/data/profile';
 
 const anton = Anton({
@@ -110,6 +111,7 @@ export default function RootLayout({
         )}
 
         <ThemeProvider>
+          <ScrollProgressNav />
           <Navbar />
           <main id="main-content" className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
             {children}
