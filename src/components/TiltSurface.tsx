@@ -28,7 +28,7 @@ export function TiltSurface({
 
     setStyle({
       transform: `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`,
-      backgroundImage: `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(155, 123, 255, 0.12), transparent 55%)`,
+      backgroundImage: `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(31, 209, 139, 0.10), transparent 55%)`,
     });
   }
 
@@ -45,7 +45,7 @@ export function TiltSurface({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={style}
-      className={`transition-all duration-200 hover:border-[#D8B36A]/60 ${className}`}
+      className={`transition-all duration-200 hover:border-[var(--accent)]/60 ${className}`}
     >
       {children}
     </div>

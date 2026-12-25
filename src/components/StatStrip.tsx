@@ -43,21 +43,21 @@ export function StatStrip() {
   return (
     <section
       aria-label="Key metrics"
-      className="mt-20 border-y border-[var(--border-subtle)] py-10"
+      className="mt-20 border-y border-[var(--line)] py-10"
     >
       <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
         {profile.stats.map((stat) => (
           <div key={stat.label} className="flex flex-col">
-            <div className="font-display text-3xl tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            <div className="font-display text-3xl tracking-tight text-[var(--text)] sm:text-4xl">
               {stat.prefix && <span>{stat.prefix}</span>}
               <AnimatedNumber target={stat.value} />
-              {stat.suffix && <span className="text-[#D8B36A]">{stat.suffix}</span>}
+              {stat.suffix && <span className="text-[var(--accent)]">{stat.suffix}</span>}
             </div>
-            <p className="mt-1.5 text-sm leading-snug text-[var(--text-muted)]">
+            <p className="mt-1.5 text-sm leading-snug text-[var(--muted)]">
               {stat.label}
             </p>
             {stat.footnote && (
-              <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]/80">
+              <p className="mt-0.5 font-mono text-[11px] text-[var(--muted)]/80">
                 {stat.footnote}
               </p>
             )}

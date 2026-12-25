@@ -33,10 +33,10 @@ export function WorkGrid({
               type="button"
               onClick={() => setSelected(filter)}
               aria-pressed={active}
-              className={`rounded-full border px-4 py-1.5 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8B36A] ${
+              className={`rounded-full border px-4 py-1.5 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                 active
-                  ? 'border-[#D8B36A] bg-[#5B3FD6] text-[#F5F0E6]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[#D8B36A]/60 hover:text-[var(--text-primary)]'
+                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[#0B0B0C] font-semibold'
+                  : 'border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)]/60 hover:text-[var(--text)]'
               }`}
             >
               {filter}

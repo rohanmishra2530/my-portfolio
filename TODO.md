@@ -1,7 +1,9 @@
 # TODO & Open Placeholders
 
 ## Missing assets
-- [ ] `public/images/rohan.jpg` — Add your profile photo.
+- [ ] `public/images/rohan-portfolio-cutout.png` — Add hero transparent cut-out photo (slot is currently empty).
+- [ ] `public/images/rohan-portfolio-photo.jpg` — Add About page photo.
+- [ ] `public/images/rohan-linkedin-charcoal.jpg` — Add Connect page photo.
 - [ ] `public/images/og-default.png` — Add a 1200x630 Open Graph social preview image.
 
 ## Profile & config to confirm

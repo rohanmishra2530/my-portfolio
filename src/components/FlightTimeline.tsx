@@ -15,23 +15,23 @@ export function FlightTimeline() {
   const rotate = useTransform(scrollYProgress, [0, 0.5, 1], [-18, 0, 14]);
 
   return (
-    <div ref={containerRef} className="my-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+    <div ref={containerRef} className="my-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
       <div className="flex items-center justify-between font-mono text-xs">
         <div>
-          <span className="text-[#D8B36A] font-semibold">DEL</span>
-          <span className="ml-2 text-[var(--text-muted)]">Vivanta Edu Tech</span>
+          <span className="font-semibold text-[var(--accent)]">DEL</span>
+          <span className="ml-2 text-[var(--muted)]">Vivanta Edu Tech</span>
         </div>
         <div className="text-right">
-          <span className="text-[var(--text-muted)] mr-2">AppX / CreatorX</span>
-          <span className="text-[#D8B36A] font-semibold">NOI</span>
+          <span className="mr-2 text-[var(--muted)]">AppX / CreatorX</span>
+          <span className="font-semibold text-[var(--accent)]">NOI</span>
         </div>
       </div>
 
-      <div className="relative mt-5 h-6 flex items-center">
-        <div className="h-[2px] w-full border-t border-dashed border-[#D8B36A]/40" />
+      <div className="relative mt-5 flex h-6 items-center">
+        <div className="h-[2px] w-full border-t border-dashed border-[var(--accent)]/40" />
         <motion.div
           style={{ left, rotate }}
-          className="absolute -translate-x-1/2 text-[#D8B36A]"
+          className="absolute -translate-x-1/2 text-[var(--accent)]"
           aria-hidden="true"
         >
           <Plane className="h-5 w-5" />
