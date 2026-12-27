@@ -6,7 +6,6 @@ import { ThemeProvider } from '@/components/ThemeProvider';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { KonamiEasterEgg } from '@/components/KonamiEasterEgg';
-import { CustomCursor } from '@/components/CustomCursor';
 import { ScrollProgressNav } from '@/components/ScrollProgressNav';
 import { profile, siteConfig } from '@/data/profile';
 
@@ -118,7 +117,6 @@ export default function RootLayout({
           </main>
           <Footer />
           <KonamiEasterEgg />
-          <CustomCursor />
         </ThemeProvider>
       </body>
     </html>
