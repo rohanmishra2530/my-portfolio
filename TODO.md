@@ -19,6 +19,8 @@
 - [ ] `[CONFIRM]` **StreamOS** (`streamos.mdx`): Confirm *Trade-offs and decisions* and *What I'd do differently*.
 - [ ] `[CONFIRM]` **TeachX** (`teachx.mdx`): Confirm *What I did* (AI checker E2E testing), *Trade-offs and decisions* (AI first-pass speed vs automatic grading, teacher control), and *What I'd do differently* (earlier AI answer variety testing, teacher review/adjust & feedback button).
 - [ ] `[CONFIRM]` **Webinar.gg** (`webinar-gg.mdx`): Confirm *Trade-offs and decisions* and *What I'd do differently*.
+- [ ] `[CONFIRM]` **How I work — 4 Phases** (`src/components/HowIWorkSection.tsx`): Confirm *What I do*, *Where it gets hard*, *How I handle it*, and *Artefact* chips (`voc-themes.md`, `acceptance-criteria.md`, `uat-checklist.md`, `release-notes.md`) for Phases 1–4.
+- [ ] `[CONFIRM]` **Pipeline Adapter Labels** (`src/components/HowIWorkSection.tsx`): Confirm method-specific labels for Scrum sprints, Kanban flow, Client-led delivery, and Startup-lean.
 
 ## Artefacts (`src/data/artefacts.ts`) `[REPLACE with real artefact]`
 - [ ] `[REPLACE with real artefact]` **Career Will App** (`career-will`): Aspirant journey map, Before/After UI flow, Impact vs Effort 2x2, Release & UAT checklist.
