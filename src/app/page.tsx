@@ -180,10 +180,6 @@ export default function HomePage() {
               >
                 <Mail className="h-4 w-4" />
               </a>
-              <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-xs text-[var(--muted)]">
-                <ArrowDown className="h-3.5 w-3.5 text-[var(--accent)]" />
-                scroll down
-              </span>
             </div>
           </div>
 
@@ -224,10 +220,7 @@ export default function HomePage() {
 
       {/* 3. What I do */}
       <section id="what-i-do" className="mt-24">
-        <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-          Capabilities
-        </p>
-        <h2 className="mt-1 font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
+        <h2 className="font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
           What I do
         </h2>
 
@@ -255,14 +248,9 @@ export default function HomePage() {
       {/* 4. Selected projects */}
       <section id="work" className="mt-24">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-              Selected Projects
-            </p>
-            <h2 className="mt-1 font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
-              See my work
-            </h2>
-          </div>
+          <h2 className="font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
+            See my work
+          </h2>
           <Link href="/work" className="font-mono text-xs text-[var(--accent)] hover:underline">
             View all projects &rarr;
           </Link>
@@ -318,10 +306,7 @@ export default function HomePage() {
 
       {/* 6. Skills & Tools */}
       <section id="skills" className="mt-24">
-        <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-          Stack &amp; Craft
-        </p>
-        <h2 className="mt-1 font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
+        <h2 className="font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
           Skills &amp; tools
         </h2>
 
@@ -377,14 +362,9 @@ export default function HomePage() {
       {/* 8. Flight Plan */}
       <section id="flight-plan" className="mt-24">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-              Career Route
-            </p>
-            <h2 className="mt-1 font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
-              Flight plan
-            </h2>
-          </div>
+          <h2 className="font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
+            Flight plan
+          </h2>
           <Link
             href="/experience"
             className="font-mono text-xs text-[var(--accent)] hover:underline"
@@ -419,10 +399,7 @@ export default function HomePage() {
 
       {/* 9. Kind Words */}
       <section id="kind-words" className="mt-24">
-        <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-          Social Proof
-        </p>
-        <h2 className="mt-1 font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
+        <h2 className="font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
           Kind words
         </h2>
 
