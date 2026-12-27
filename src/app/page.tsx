@@ -13,7 +13,7 @@ import { StatStrip } from '@/components/StatStrip';
 import { TiltCard } from '@/components/TiltCard';
 import { TiltSurface } from '@/components/TiltSurface';
 import { FlightTimeline } from '@/components/FlightTimeline';
-import { HeroProgrammaticVideo } from '@/components/HeroProgrammaticVideo';
+import { HowIWorkSection } from '@/components/HowIWorkSection';
 
 const whatIDo = [
   {
@@ -274,35 +274,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Work Process */}
-      <section id="process" className="mt-24">
-        <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-          HOW I WORK
-        </p>
-        <h2 className="mt-1 font-display text-3xl uppercase tracking-tight text-[var(--text)] sm:text-4xl">
-          From request to release
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-          The loop I run every week with clients, Product, Engineering and QA at Creator Economy Tech: a customer request goes in, a shipped, measured feature comes out.
-        </p>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-5">
-          {workProcess.map((p) => (
-            <div
-              key={p.step}
-              className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5"
-            >
-              <span className="font-mono text-xs text-[var(--accent)]">{p.step}</span>
-              <h3 className="mt-2 text-base font-semibold text-[var(--text)]">{p.title}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">{p.detail}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-8">
-          <HeroProgrammaticVideo />
-        </div>
-      </section>
+      {/* 5. How I work */}
+      <HowIWorkSection />
 
       {/* 6. Skills & Tools */}
       <section id="skills" className="mt-24">
