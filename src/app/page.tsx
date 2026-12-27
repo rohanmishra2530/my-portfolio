@@ -14,6 +14,7 @@ import { TiltCard } from '@/components/TiltCard';
 import { TiltSurface } from '@/components/TiltSurface';
 import { FlightTimeline } from '@/components/FlightTimeline';
 import { HowIWorkSection } from '@/components/HowIWorkSection';
+import { ReleaseLineCanvas } from '@/components/three/ReleaseLineCanvas';
 
 const whatIDo = [
   {
@@ -215,7 +216,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Proof Strip */}
+      {/* 2. Signature 3D Release Line */}
+      <ReleaseLineCanvas />
+
+      {/* 3. Proof Strip */}
       <StatStrip />
 
       {/* 3. What I do */}
